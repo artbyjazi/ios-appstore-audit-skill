@@ -11,6 +11,9 @@ bash tests/run_tests.sh
   Do not copy anything from it into a real app.
 - **`fixture-clean/`** — the same features done correctly. Guards against false
   positives: it must produce **no** HARD BLOCK or LIKELY REJECTION findings.
+- **`fixture-badmanifest/`** — a `PrivacyInfo.xcprivacy` that exists but declares
+  a reason code belonging to a different category (ITMS-91055). Separate from
+  `fixture-bad`, which deliberately has no manifest at all.
 
 ## Adding a rejection pattern
 

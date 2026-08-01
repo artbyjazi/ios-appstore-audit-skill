@@ -31,7 +31,8 @@ for f in '*.xcodeproj' '*.xcworkspace' 'Package.swift' 'Podfile.lock' 'Info.plis
 done
 
 for s in scan_required_apis scan_sdks scan_plist scan_ai_endpoints scan_auth \
-         scan_paywall scan_healthkit scan_functionality scan_placeholders; do
+         scan_paywall scan_healthkit scan_functionality scan_placeholders \
+         scan_submission_readiness; do
   echo
   echo "########## $s ##########"
   bash "$DIR/$s.sh" "$ROOT" || echo "(script exited non-zero — check output above)"

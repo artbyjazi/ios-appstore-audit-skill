@@ -13,6 +13,7 @@ FAILED=0
 
 BAD="$(bash "$SCRIPTS/run_all.sh" "$HERE/fixture-bad" 2>&1)"
 CLEAN="$(bash "$SCRIPTS/run_all.sh" "$HERE/fixture-clean" 2>&1)"
+BADMANIFEST="$(bash "$SCRIPTS/scan_required_apis.sh" "$HERE/fixture-badmanifest" 2>&1)"
 
 expect() { # expect <description> <regex>
   if echo "$BAD" | grep -qE "$2"; then
@@ -45,6 +46,21 @@ expect "2.1 placeholder content"                   '2\.1 :: Placeholder content'
 expect "2.1 test API key"                          '2\.1 :: Test/dummy API key'
 expect "2.1 non-production endpoint"               '2\.1 :: Non-production endpoint'
 expect "2.3.10 other marketplace reference"        '2\.3\.10 :: Reference to another marketplace'
+expect "ITMS-90022 no app icon set"                'ITMS-90022 :: No AppIcon.appiconset'
+expect "2.1 no launch screen"                      '2\.1 :: No launch screen found'
+expect "export compliance not declared"            'export-compliance :: ITSAppUsesNonExemptEncryption is not set'
+expect "2.1 missing version identifiers"           '2\.1 :: CFBundleShortVersionString not found'
+expect "2.1 login flow needs demo credentials"     '2\.1 :: A login/account flow is present'
+expect "3.1.2 no in-app Terms/EULA link"           '3\.1\.2 :: No Terms of Use / EULA link found'
+
+echo
+echo "fixture-badmanifest — wrong-category reason code"
+if echo "$BADMANIFEST" | grep -qE 'ITMS-91055 :: Reason code DDA9\.1 is not valid'; then
+  echo "  PASS  ITMS-91055 invalid reason code for category"
+else
+  echo "  FAIL  ITMS-91055 invalid reason code for category"
+  FAILED=$((FAILED + 1))
+fi
 
 echo
 echo "fixture-clean — expected silence"

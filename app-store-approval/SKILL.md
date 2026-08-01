@@ -45,7 +45,7 @@ If none are present, say so and stop — do not audit a non-iOS project.
 bash scripts/run_all.sh <project-root>
 ```
 
-That runs all nine scans and prints project detection first. Individual scans, if
+That runs all ten scans and prints project detection first. Individual scans, if
 you only need one (e.g. the user pasted a specific ITMS error):
 
 | Script | Covers |
@@ -59,6 +59,7 @@ you only need one (e.g. the user pasted a specific ITMS error):
 | `scan_healthkit.sh` | 2.5.1 / 5.1.3 / 1.4.1 — HealthKit transparency and health data |
 | `scan_functionality.sh` | 4.2 minimum functionality, 1.2 UGC, 2.3.1 hidden features, 4.7 mini apps |
 | `scan_placeholders.sh` | 2.1 completeness, 2.3.10 other marketplaces |
+| `scan_submission_readiness.sh` | ITMS-90022 icon/launch screen, export compliance, version keys, demo-credential requirement, in-app Terms link |
 
 Scripts take the project root as their first argument and default to `.`.
 They emit `[SEVERITY] guideline :: message` lines. Treat those severities as a
@@ -85,7 +86,8 @@ Progressive disclosure — do not load all of them.
 |---|---|
 | Privacy manifests, required-reason APIs, purpose strings, ATT, AI consent, health data | `references/privacy.md` |
 | IAP, subscriptions, paywalls, external purchase links | `references/iap-storekit.md` |
-| Metadata, screenshots, demo accounts, 4.3 spam, an existing rejection | `references/metadata-review.md` |
+| Metadata, screenshots, 4.3 spam, an existing rejection, the appeal path | `references/metadata-review.md` |
+| Demo accounts, privacy policy/support URLs, EULA, App Privacy labels, age rating, export compliance, icons | `references/submission-artifacts.md` |
 | Anything else, or to attach a guideline number | `references/rejection-db.md` |
 
 `references/rejection-db.md` is the index: every guideline with the rule, the
@@ -113,7 +115,35 @@ the user a day.
 4. Sweep for the *same root cause elsewhere* in the app. Reviewers re-reject on a
    second instance of the issue they just flagged.
 
-### 7. Write the report
+### 7. Ask what the repository cannot answer
+
+Half of what gets an app rejected lives in App Store Connect, not in the code:
+demo credentials, a live privacy policy URL, App Privacy labels, the age-rating
+questionnaire, export compliance. Read
+`references/submission-artifacts.md` and **ask the user** about these before
+writing the report.
+
+Ask only what the audit gave a reason to ask, in one batch, and keep it short:
+
+| If the scans found | Ask |
+|---|---|
+| A login or account-creation flow | Are working demo credentials in App Review Information → Sign-in required? Do they reach every gated feature, including paid tiers? |
+| Any data collection | Is the privacy policy URL live and public, and also linked in-app? |
+| A subscription or IAP | Is the Terms/EULA link in the **Description** field, and does every IAP have a review screenshot? |
+| `ITSAppUsesNonExemptEncryption` absent | Has export compliance been answered? Is TestFlight showing "Missing Compliance"? |
+| A social feed or UGC surface | Is the age-rating questionnaire answered under the 5-tier system? |
+| Anything at all | Is the Support URL live with a working contact method? Do the screenshots match this build? |
+
+A **"no"** becomes a finding at its real severity — a login-gated app with no
+demo account is a HARD BLOCK, not a checklist item. A **"yes"** becomes a
+resolved line under SUBMISSION ARTIFACTS, so the report shows what was verified
+rather than only what was broken. If the user does not know, record it as
+unverified and keep it in the manual checklist.
+
+Do not ask questions the code already answered, and do not re-ask on a re-run
+within the same session.
+
+### 8. Write the report
 
 Write `APP_STORE_APPROVAL.md` in the project root. Structure:
 
@@ -145,18 +175,29 @@ declared reason. Nothing reaches review.
 ## RISK FLAG
 …
 
+## SUBMISSION ARTIFACTS
+Things that live in App Store Connect, not in the code.
+
+| Item | Status |
+|---|---|
+| Demo credentials in App Review Information | **MISSING — blocks review (2.1)** |
+| Privacy policy URL live and linked in-app | Confirmed by developer |
+| Support URL with contact method | Unverified — check before submitting |
+| Export compliance (`ITSAppUsesNonExemptEncryption`) | Not set — TestFlight will show Missing Compliance |
+| Age rating questionnaire | Confirmed by developer |
+
 ## Manual review checklist
 …
 ````
 
-Order sections HARD BLOCK → LIKELY REJECTION → RISK FLAG, and order findings
-within each section by how long the fix takes (quickest first) so the user can
-start immediately.
+Order sections HARD BLOCK → LIKELY REJECTION → RISK FLAG → SUBMISSION
+ARTIFACTS, and order findings within each section by how long the fix takes
+(quickest first) so the user can start immediately.
 
 If a section is empty, keep the heading and write "None found." — an absent
 section reads as an oversight.
 
-### 8. Always end with the manual checklist
+### 9. Always end with the manual checklist
 
 Static analysis cannot verify these. Include them verbatim in every report, as
 unchecked boxes:
@@ -174,7 +215,12 @@ unchecked boxes:
 - [ ] The paywall shows title, duration, full renewal price as the most
       prominent price, what is provided, Terms, Privacy, and Restore (3.1.2)
 - [ ] Icon and app name use no other developer's brand (4.1(c))
+- [ ] Export compliance answered — TestFlight is not stuck on "Missing Compliance"
+- [ ] Every IAP has a review screenshot and description
 - [ ] Tested on a physical device, cold install, in Airplane Mode too
+
+Items the user confirmed in step 7 move to SUBMISSION ARTIFACTS as resolved —
+do not make them tick a box they already answered.
 
 ---
 

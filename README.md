@@ -23,6 +23,7 @@ reviewer never sees.
 | **Business (3.x)** | IAP vs external payments, the seven required paywall elements, storefront-gated steering links |
 | **Design (4.x)** | Webview wrappers (4.2), third-party SSO without Sign in with Apple (4.8), mini apps (4.7) |
 | **Performance (2.x)** | Placeholder content, test keys, staging endpoints, hidden features, HealthKit transparency, references to other marketplaces |
+| **Submission artifacts** | App icon and launch screen, export compliance, version keys, in-app Terms link — then it *asks* about the App Store Connect side it can't see: demo credentials, live privacy policy and support URLs, App Privacy labels, age rating |
 
 Findings are ranked:
 
@@ -120,10 +121,12 @@ app-store-approval/          the skill — copy this into .claude/skills/
 │   ├── rejection-db.md      guideline → rule → detection → fix
 │   ├── privacy.md           manifests, required-reason APIs, ATT, AI consent
 │   ├── iap-storekit.md      3.1.x by region, the seven paywall elements
-│   ├── metadata-review.md   2.1/2.3/4.3, demo accounts, appeals
+│   ├── metadata-review.md   2.1/2.3/4.3, review notes, appeals
+│   ├── submission-artifacts.md  the App Store Connect side: demo accounts,
+│   │                            URLs, EULA, labels, age rating, export compliance
 │   └── deadlines.md         dated requirements, with re-verify dates
-└── scripts/                 nine static scans + run_all.sh
-tests/                       two fixture projects + smoke tests
+└── scripts/                 ten static scans + run_all.sh
+tests/                       three fixture projects + smoke tests
 ```
 
 The references are loaded progressively — the skill reads `deadlines.md` first

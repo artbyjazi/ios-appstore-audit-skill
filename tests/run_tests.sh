@@ -8,7 +8,7 @@
 set -uo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-SCRIPTS="$HERE/../ios-appstore-audit/scripts"
+SCRIPTS="$HERE/../app-store-approval/scripts"
 FAILED=0
 
 BAD="$(bash "$SCRIPTS/run_all.sh" "$HERE/fixture-bad" 2>&1)"

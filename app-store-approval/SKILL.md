@@ -1,5 +1,5 @@
 ---
-name: ios-appstore-audit
+name: app-store-approval
 description: Audit an iOS/iPadOS codebase for App Store rejection risks before submission. Use this skill whenever the user mentions App Store submission, App Review, TestFlight release, app rejection, ITMS errors, privacy manifests, PrivacyInfo.xcprivacy, App Store guidelines, paywall compliance, "is my app ready to ship", or preparing/pre-flight checking any iOS app for release — even if they don't explicitly say "audit". Also trigger when the user pastes an App Store rejection notice and wants to fix it.
 license: MIT
 ---
@@ -115,7 +115,7 @@ the user a day.
 
 ### 7. Write the report
 
-Write `APPSTORE_AUDIT.md` in the project root. Structure:
+Write `APP_STORE_APPROVAL.md` in the project root. Structure:
 
 ````markdown
 # App Store submission audit — <App name>

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared helpers for ios-appstore-audit scan scripts.
+# Shared helpers for app-store-approval scan scripts.
 # Sourced by every scan_*.sh. Keep POSIX-friendly: these run on macOS (BSD grep)
 # as well as GNU grep, so no -P / --perl-regexp anywhere.
 

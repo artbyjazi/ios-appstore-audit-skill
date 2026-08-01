@@ -1,4 +1,4 @@
-# ios-appstore-audit
+# app-store-approval
 
 ![last verified](https://img.shields.io/badge/guidelines%20verified-August%202026-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
@@ -38,14 +38,14 @@ a source URL.
 Copy the skill directory into your skills folder:
 
 ```bash
-git clone https://github.com/artbyjazi/ios-appstore-audit-skill.git
-cp -r ios-appstore-audit-skill/ios-appstore-audit ~/.claude/skills/
+git clone https://github.com/artbyjazi/app-store-approval.git /tmp/asa
+cp -r /tmp/asa/app-store-approval ~/.claude/skills/
 ```
 
 Per-project instead of per-user:
 
 ```bash
-cp -r ios-appstore-audit-skill/ios-appstore-audit .claude/skills/
+cp -r /tmp/asa/app-store-approval .claude/skills/
 ```
 
 Restart Claude Code (or start a new session) and the skill is available.
@@ -69,15 +69,15 @@ Upload failed with ITMS-91053. What's missing?
 The skill triggers on any of that without being named. To force it:
 
 ```
-/ios-appstore-audit
+/app-store-approval
 ```
 
-It writes `APPSTORE_AUDIT.md` in the project root.
+It writes `APP_STORE_APPROVAL.md` in the project root.
 
 You can also run the static scans on their own, with no Claude involved:
 
 ```bash
-bash ~/.claude/skills/ios-appstore-audit/scripts/run_all.sh ~/dev/MyApp
+bash ~/.claude/skills/app-store-approval/scripts/run_all.sh ~/dev/MyApp
 ```
 
 ## Sample output
@@ -114,7 +114,7 @@ deletion and revokes the Sign in with Apple credential.
 ## Repository layout
 
 ```
-ios-appstore-audit/          the skill — copy this into .claude/skills/
+app-store-approval/          the skill — copy this into .claude/skills/
 ├── SKILL.md                 workflow, severity triage, report format
 ├── references/
 │   ├── rejection-db.md      guideline → rule → detection → fix

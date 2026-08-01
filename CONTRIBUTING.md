@@ -8,7 +8,7 @@ or covered wrongly — a PR is genuinely useful.
 
 The most valuable contribution. One PR per pattern, please.
 
-1. **Add the rule to `ios-appstore-audit/references/rejection-db.md`** under the
+1. **Add the rule to `app-store-approval/references/rejection-db.md`** under the
    right guideline, in the existing shape:
 
    ```markdown
@@ -25,7 +25,7 @@ The most valuable contribution. One PR per pattern, please.
    this" is not enough — this skill tells people what to change in their
    product, so unsourced claims cost real time.
 
-3. **Add detection** to the matching `ios-appstore-audit/scripts/scan_*.sh`, if
+3. **Add detection** to the matching `app-store-approval/scripts/scan_*.sh`, if
    the pattern is statically detectable. Keep the scripts portable:
    - `bash`, POSIX-friendly — these run on macOS, so **no GNU-only flags**
      (`grep -P` in particular)
@@ -46,7 +46,7 @@ The most valuable contribution. One PR per pattern, please.
 
 ## Updating a dated fact
 
-`ios-appstore-audit/references/deadlines.md` carries explicit verification
+`app-store-approval/references/deadlines.md` carries explicit verification
 dates. If a deadline has passed, changed, or a new one is announced:
 
 - update the row and the "verified" date at the top of every file you touched

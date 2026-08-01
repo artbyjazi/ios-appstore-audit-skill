@@ -14,7 +14,7 @@ if [ ! -d "$ROOT" ]; then
   exit 1
 fi
 
-echo "ios-appstore-audit — static scans"
+echo "app-store-approval — static scans"
 echo "project: $(cd "$ROOT" && pwd)"
 echo "date:    $(date +%Y-%m-%d)"
 
